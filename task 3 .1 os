@@ -1,0 +1,29 @@
+import os
+import shutil
+
+def move_jpg_files(src_folder, dest_folder):
+    # Check if source folder exists
+    if not os.exists(src_folder):
+        print(f"⚠️ Source folder '{src_folder}' does not exist.")
+        return
+
+    # Create destination folder if it doesn't exist
+    if not os.path.exists(dest_folder):
+        os.makedirs(dest_folder)
+        print(f"✅ Created destination folder: {dest_folder}")
+
+    # Loop through all files in the source folder
+    for filename in os.listdir(src_folder):
+        if filename.endswith(".jpg"):
+            src_path = os.path.join(src_folder, filename)
+            dest_path = os.path.join(dest_folder, filename)
+            shutil.move(src_path, dest_path)
+            print(f"✅ Moved '{filename}' to {dest_folder}")
+
+# Input folders
+src_folder = input("Enter source folder path: ").strip()
+dest_folder = input("Enter destination folder path: ").strip()
+
+# Run the function
+move_jpg_files(src_folder, dest_folder)
+print("🎉 All .jpg files have been moved successfully!")
